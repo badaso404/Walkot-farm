@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Kegiatan;
 use App\Models\TanamanDetail;
 use App\Models\User;
+use App\Models\AuditTrail;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,6 +36,38 @@ class AuthController extends Controller
         ]);
     }
 
+    public function logout(Request $request)
+{
+    $user = Auth::user();
+
+    $userName = $user ? $user->name : null;
+
+    $userId = $user
+        ? (int) $user->getKey()
+        : null;
+
+    AuditTrail::log(
+        'logout',
+        'auth',
+        'Pengguna berhasil logout dari website.',
+        User::class,
+        $userId,
+        [],
+        $userName,
+        AuditTrail::CATEGORY_ACTIVITY_LOG
+    );
+
+    Auth::logout();
+
+    $request->session()->invalidate();
+
+    $request->session()->regenerateToken();
+
+    return redirect()->route('login')
+        ->with('status', 'Anda berhasil logout.');
+}
+
+    
 
     /*
     |--------------------------------------------------------------------------
@@ -43,6 +76,7 @@ class AuthController extends Controller
     */
 
     // Menampilkan halaman login admin
+    
     public function adminLogin()
     {
         if (Auth::check()) {
@@ -84,10 +118,22 @@ class AuthController extends Controller
         }
 
         // Login pengguna
-        Auth::login($user, $request->boolean('remember'));
+Auth::login($user, $request->boolean('remember'));
 
-        // Regenerasi session
-        $request->session()->regenerate();
+// Regenerasi session
+$request->session()->regenerate();
+
+// CATAT LOGIN BERHASIL
+AuditTrail::log(
+    'login',
+    'auth',
+    'Pengguna berhasil login ke dashboard admin.',
+    User::class,
+    (int) $user->getKey(),
+    [],
+    $user->name,
+    AuditTrail::CATEGORY_ACTIVITY_LOG
+);
 
         // Menuju dashboard
         return redirect()->intended(route('admin.dashboard'));
@@ -100,30 +146,46 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function logoutAdmin(Request $request)
-    {
-        Auth::logout();
-
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
-
-        return redirect()->route('admin.login')
-            ->with('status', 'Anda berhasil keluar.');
-    }
-    public function logout(Request $request)
+    public function adminLogout(Request $request)
 {
+    // Ambil informasi pengguna sebelum logout
+    $user = Auth::user();
+
+    $userName = $user ? $user->name : null;
+
+    $userId = $user
+        ? (int) $user->getKey()
+        : null;
+
+
+    // CATAT LOG SEBELUM AUTH::LOGOUT
+    AuditTrail::log(
+        'logout',
+        'auth',
+        'Pengguna berhasil logout dari dashboard admin.',
+        User::class,
+        $userId,
+        [],
+        $userName,
+        AuditTrail::CATEGORY_ACTIVITY_LOG
+    );
+
+
     // Mengakhiri sesi autentikasi
     Auth::logout();
 
-    // Menghapus session pengguna
+
+    // Menghapus session
     $request->session()->invalidate();
+
 
     // Membuat token CSRF baru
     $request->session()->regenerateToken();
+
 
     // Kembali ke halaman login
     return redirect()->route('admin.login')
         ->with('success', 'Anda berhasil logout.');
 }
-}
+
+}    

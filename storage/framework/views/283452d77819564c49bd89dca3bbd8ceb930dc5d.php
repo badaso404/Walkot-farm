@@ -9,13 +9,22 @@
 
     <style>
         /* =====================================
-           RESET GLOBAL
+           GLOBAL RESET
         ===================================== */
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        :root {
+            --green-primary: #17664e;
+            --green-dark: #10543f;
+            --background: #f3f5f4;
+            --text-primary: #202d27;
+            --text-secondary: #707a74;
+            --border: #c7ceca;
+            --white: #ffffff;
         }
 
         html, body {
@@ -25,29 +34,38 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #f3f5f4;
+            background: var(--background);
             color: #26332d;
         }
 
-        /* =====================================
-           LOGIN LAYOUT
-        ===================================== */
+        a {
+            text-decoration: none;
+        }
 
-        .login-page {
+        input, button {
+            font: inherit;
+        }
+
+        /* =====================================
+           MAIN LAYOUT
+        ===================================== */
+        .auth-page {
             display: grid;
             grid-template-columns: 52.4% 47.6%;
+
             width: 100%;
             min-height: 100vh;
             min-height: 100dvh;
         }
 
         /* =====================================
-           LEFT PANEL
+           LEFT GREEN PANEL
+           SAMA DENGAN RESET PASSWORD
         ===================================== */
-
         .brand-panel {
             position: relative;
 
+            min-width: 0;
             min-height: 100vh;
             min-height: 100dvh;
 
@@ -69,40 +87,67 @@
 
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
 
             border-radius: 0 0 45px 0;
         }
 
-        /* LOGO */
-
+        /* =====================================
+           LOGO PEMKOT
+           CONTAINER TRANSPARAN
+        ===================================== */
         .brand-logo {
-            width: 138px;
-            height: 138px;
+            width: 180px;
+            height: 180px;
 
             display: flex;
             align-items: center;
             justify-content: center;
 
-            background: rgba(255,255,255,.22);
-            border-radius: 17px;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0;
+            box-shadow: none !important;
 
-            overflow: hidden;
+            overflow: visible;
+            flex-shrink: 0;
         }
 
         .brand-logo img {
             width: 100%;
             height: 100%;
+
+            display: block;
+
             object-fit: contain;
-            padding: 10px;
+            object-position: center;
+
+            padding: 0;
+
+            background: transparent;
+            border: none;
+            box-shadow: none;
         }
 
         .logo-placeholder {
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: transparent;
+            border: none;
+
+            color: white;
             font-size: 14px;
-            font-weight: 500;
+            text-align: center;
         }
 
-        /* BRAND TEXT */
-
+        /* =====================================
+           BRAND DESCRIPTION
+        ===================================== */
         .brand-copy {
             margin-top: auto;
             margin-bottom: auto;
@@ -115,13 +160,15 @@
             font-size: clamp(32px, 3.3vw, 54px);
             line-height: 1.17;
             font-weight: 700;
+
             margin-bottom: 25px;
         }
 
         .brand-copy p {
+            max-width: 510px;
+
             font-size: 20px;
             line-height: 1.6;
-            max-width: 510px;
         }
 
         .brand-footer {
@@ -132,24 +179,27 @@
         /* =====================================
            RIGHT PANEL
         ===================================== */
-
-        .login-panel {
+        .form-panel {
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
 
+            min-width: 0;
             padding: 45px;
 
-            background: #f3f5f4;
+            background: var(--background);
         }
 
-        .login-card {
+        /* =====================================
+           LOGIN CARD
+        ===================================== */
+        .auth-card {
             width: 100%;
             max-width: 476px;
 
             padding: 44px 40px 48px;
 
-            background: #ffffff;
+            background: var(--white);
 
             border: 1px solid #e1e6e3;
             border-radius: 20px;
@@ -157,32 +207,35 @@
             box-shadow: 0 3px 12px rgba(0,0,0,.025);
         }
 
-        .login-title {
+        .auth-title {
             font-size: 32px;
             font-weight: 700;
+
             margin-bottom: 10px;
-            color: #202d27;
+            color: var(--text-primary);
         }
 
-        .login-description {
+        .auth-description {
             font-size: 16px;
             line-height: 1.5;
-            color: #707a74;
+
+            color: var(--text-secondary);
             margin-bottom: 32px;
         }
 
         /* =====================================
-           FORM
+           FORM INPUT
         ===================================== */
-
         .form-group {
             margin-bottom: 22px;
         }
 
         .form-group label {
             display: block;
+
             font-size: 15px;
             font-weight: 600;
+
             margin-bottom: 9px;
         }
 
@@ -192,7 +245,7 @@
 
             padding: 0 16px;
 
-            border: 1px solid #c7ceca;
+            border: 1px solid var(--border);
             border-radius: 12px;
 
             outline: none;
@@ -206,7 +259,7 @@
         }
 
         .form-control:focus {
-            border-color: #17664e;
+            border-color: var(--green-primary);
             box-shadow: 0 0 0 3px rgba(23,102,78,.10);
         }
 
@@ -217,7 +270,6 @@
         /* =====================================
            REMEMBER PASSWORD
         ===================================== */
-
         .form-options {
             display: flex;
             align-items: center;
@@ -239,12 +291,14 @@
         .remember input {
             width: 21px;
             height: 21px;
-            accent-color: #17664e;
+
+            accent-color: var(--green-primary);
             cursor: pointer;
         }
 
         .forgot-link {
-            color: #17664e;
+            color: var(--green-primary);
+
             font-size: 14px;
             font-weight: 600;
         }
@@ -253,39 +307,33 @@
             text-decoration: underline;
         }
 
-        .forgot-disabled {
-            color: #17664e;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
         /* =====================================
            LOGIN BUTTON
         ===================================== */
-
-        .login-button {
+        .submit-button {
             width: 100%;
-            height: 60px;
+            min-height: 60px;
+
+            padding: 12px 15px;
 
             border: none;
             border-radius: 11px;
 
-            background: #17664e;
+            background: var(--green-primary);
             color: white;
 
             font-size: 17px;
             font-weight: 700;
 
             cursor: pointer;
-
             transition: .2s;
         }
 
-        .login-button:hover {
-            background: #10543f;
+        .submit-button:hover {
+            background: var(--green-dark);
         }
 
-        .login-button:disabled {
+        .submit-button:disabled {
             opacity: .7;
             cursor: wait;
         }
@@ -293,9 +341,9 @@
         /* =====================================
            FOOTER
         ===================================== */
-
-        .login-footer {
+        .auth-footer {
             text-align: center;
+
             font-size: 14px;
             color: #78817c;
 
@@ -305,7 +353,6 @@
         /* =====================================
            ALERT NOTIFICATION
         ===================================== */
-
         .alert-error {
             padding: 12px 14px;
             margin-bottom: 20px;
@@ -331,17 +378,16 @@
             border: 1px solid #c6e8d1;
             border-radius: 8px;
 
-            color: #17664e;
+            color: var(--green-primary);
             font-size: 13px;
+            line-height: 1.5;
         }
 
         /* =====================================
            TABLET RESPONSIVE
         ===================================== */
-
         @media (max-width: 900px) {
-
-            .login-page {
+            .auth-page {
                 grid-template-columns: 45% 55%;
             }
 
@@ -350,8 +396,8 @@
             }
 
             .brand-logo {
-                width: 100px;
-                height: 100px;
+                width: 150px;
+                height: 150px;
             }
 
             .brand-copy h1 {
@@ -362,11 +408,11 @@
                 font-size: 16px;
             }
 
-            .login-panel {
+            .form-panel {
                 padding: 25px;
             }
 
-            .login-card {
+            .auth-card {
                 padding: 35px 28px;
             }
         }
@@ -374,10 +420,8 @@
         /* =====================================
            MOBILE RESPONSIVE
         ===================================== */
-
         @media (max-width: 600px) {
-
-            .login-page {
+            .auth-page {
                 display: flex;
                 flex-direction: column;
 
@@ -393,9 +437,8 @@
             }
 
             .brand-logo {
-                width: 65px;
-                height: 65px;
-                border-radius: 10px;
+                width: 78px;
+                height: 78px;
             }
 
             .brand-copy {
@@ -418,22 +461,22 @@
                 display: none;
             }
 
-            .login-panel {
+            .form-panel {
                 flex: 1;
                 padding: 30px 18px;
             }
 
-            .login-card {
+            .auth-card {
                 max-width: 450px;
                 padding: 30px 23px;
                 border-radius: 15px;
             }
 
-            .login-title {
+            .auth-title {
                 font-size: 27px;
             }
 
-            .login-description {
+            .auth-description {
                 font-size: 14px;
                 margin-bottom: 25px;
             }
@@ -443,14 +486,13 @@
                 font-size: 14px;
             }
 
-            .login-button {
-                height: 53px;
+            .submit-button {
+                min-height: 53px;
                 font-size: 16px;
             }
 
             .remember,
-            .forgot-link,
-            .forgot-disabled {
+            .forgot-link {
                 font-size: 12px;
             }
         }
@@ -458,9 +500,7 @@
         /* =====================================
            SMALL MOBILE
         ===================================== */
-
         @media (max-width: 360px) {
-
             .brand-panel {
                 min-height: 255px;
             }
@@ -469,7 +509,7 @@
                 font-size: 24px;
             }
 
-            .login-card {
+            .auth-card {
                 padding: 25px 18px;
             }
 
@@ -477,21 +517,20 @@
                 flex-wrap: wrap;
             }
         }
-
     </style>
 </head>
 
 <body>
 
-<div class="login-page">
+<div class="auth-page">
 
     <!-- =================================
-         LEFT PANEL
+         LEFT GREEN PANEL
     ================================== -->
 
     <section class="brand-panel">
 
-        <!-- LOGO -->
+        <!-- LOGO PEMKOT -->
 
         <div class="brand-logo">
 
@@ -512,7 +551,6 @@
 
         </div>
 
-
         <!-- BRAND DESCRIPTION -->
 
         <div class="brand-copy">
@@ -529,7 +567,6 @@
 
         </div>
 
-
         <!-- FOOTER -->
 
         <div class="brand-footer">
@@ -543,15 +580,15 @@
          RIGHT PANEL
     ================================== -->
 
-    <section class="login-panel">
+    <main class="form-panel">
 
-        <div class="login-card">
+        <div class="auth-card">
 
-            <h2 class="login-title">
+            <h2 class="auth-title">
                 Masuk
             </h2>
 
-            <p class="login-description">
+            <p class="auth-description">
                 Gunakan akun admin yang diberikan oleh pengelola.
             </p>
 
@@ -560,7 +597,7 @@
 
             <?php if($errors->any()): ?>
 
-                <div class="alert-error">
+                <div class="alert-error" role="alert">
 
                     <ul>
                         <?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
@@ -577,7 +614,7 @@
 
             <?php if(session('status')): ?>
 
-                <div class="alert-success">
+                <div class="alert-success" role="status">
                     <?php echo e(session('status')); ?>
 
                 </div>
@@ -593,7 +630,6 @@
             >
 
                 <?php echo csrf_field(); ?>
-
 
                 <!-- USERNAME / EMAIL -->
 
@@ -655,28 +691,12 @@
 
                     </label>
 
-
-                    <!-- LUPA PASSWORD -->
-
-                    <?php if(\Illuminate\Support\Facades\Route::has('password.request')): ?>
-
-                        <a
-                            href="<?php echo e(route('password.request')); ?>"
-                            class="forgot-link"
-                        >
-                            Lupa password?
-                        </a>
-
-                    <?php else: ?>
-
-                        <span
-                            class="forgot-disabled"
-                            title="Fitur reset password belum diaktifkan"
-                        >
-                            Lupa password?
-                        </span>
-
-                    <?php endif; ?>
+                    <a
+                        href="<?php echo e(route('password.request')); ?>"
+                        class="forgot-link"
+                    >
+                        Lupa password?
+                    </a>
 
                 </div>
 
@@ -685,7 +705,7 @@
 
                 <button
                     type="submit"
-                    class="login-button"
+                    class="submit-button"
                 >
                     Masuk
                 </button>
@@ -695,13 +715,13 @@
 
             <!-- FOOTER LOGIN -->
 
-            <div class="login-footer">
+            <div class="auth-footer">
                 Belum punya akun? Hubungi Super Admin.
             </div>
 
         </div>
 
-    </section>
+    </main>
 
 </div>
 
